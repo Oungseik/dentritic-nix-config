@@ -5,6 +5,13 @@
     {
       home.packages = [ pkgs.proton-pass-cli ];
 
+      # gnupg's compiled-in pinentry path is not valid on NixOS; point the
+      # agent at the pinentry-curses package explicitly.
+      services.gpg-agent = {
+        enable = true;
+        pinentry.package = pkgs.pinentry-curses;
+      };
+
       programs.password-store = {
         enable = true;
         package = pkgs.pass.withExtensions (extensions: [
