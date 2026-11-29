@@ -27,6 +27,8 @@
       networking.hostName = "suvannabhumi";
       networking.firewall.interfaces.wlp194s0.allowedTCPPorts = [ 22 ];
 
+      specialisation.latest-kernel.configuration.boot.kernelPackages = pkgs.linuxPackages_latest;
+
       users.users.oung = {
         isNormalUser = true;
         description = "Oung Seik Nyan";
