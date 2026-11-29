@@ -193,16 +193,16 @@ directory_dark = "~/Pictures/Wallpapers"
 directory_light = "~/Pictures/Wallpapers"
 
 [wallpaper.default]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_0jd3z5.jpg"
+path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [wallpaper.last]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_0jd3z5.jpg"
+path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [wallpaper.monitors.HDMI-A-1]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_l85omq.jpg"
+path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/oung/Pictures/Wallpapers/wallhaven_0jd3z5.jpg"
+path = "/home/oung/Pictures/Wallpapers/wallhaven-2y2wg6_1920x1080.png"
 
 [weather]
 enabled = false
