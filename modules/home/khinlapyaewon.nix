@@ -5,6 +5,7 @@
     modules = [
       self.homeModules.khinlapyaewon
       self.homeModules.cliUtils
+      self.homeModules.passwordManagers
       self.homeModules.terminals
       self.homeModules.tmux
       self.homeModules.zsh

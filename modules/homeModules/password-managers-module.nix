@@ -1,27 +1,33 @@
 { ... }:
 {
   flake.homeModules.passwordManagers =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
+    let
+      inherit (pkgs.stdenv.hostPlatform) isLinux;
+    in
     {
-      home.packages = [ pkgs.proton-pass-cli ];
-
-      # gnupg's compiled-in pinentry path is not valid on NixOS; point the
-      # agent at the pinentry-curses package explicitly.
-      services.gpg-agent = {
-        enable = true;
-        pinentry.package = pkgs.pinentry-curses;
-      };
+      home.packages = [
+        pkgs.gnupg
+        pkgs.pinentry-curses
+      ];
 
       programs.password-store = {
         enable = true;
-        package = pkgs.pass.withExtensions (extensions: [
+        package = lib.mkIf isLinux (pkgs.pass.withExtensions (extensions: [
           extensions.pass-audit
           extensions.pass-genphrase
           extensions.pass-otp
-        ]);
+        ]));
       };
 
-      programs.television.channels.pass = {
+      services.gpg-agent = {
+        enable = true;
+        pinentry.package = pkgs.pinentry-curses;
+        defaultCacheTtl = 1800;
+        maxCacheTtl = 1800;
+      };
+
+      programs.television.channels.pass = lib.mkIf isLinux {
         metadata = {
           name = "pass";
           description = "Search password-store entries; enter copies the password, ctrl-o the OTP code";

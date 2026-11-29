@@ -28,7 +28,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.
 - The `oung` base profile exposes `~/.local/bin` on the shell path for user-installed executables and composes Noctalia v5 with Niri, and installs the local `soulseek-rs` package; there is no shell-version selector.
 - The `oung` profile overrides Neovide for both the editor and notes launcher; keep its source and Cargo hashes aligned and remove the override when nixpkgs has a working release.
-- The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`; it composes the shared CLI tools, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.
+- The `khinlapyaewon` profile targets `aarch64-darwin` and `/Users/khinlapyaewon`. It composes the shared CLI tools, password managers, terminal, Tmux, and Zsh features, installs Neovim, and enables the macOS Ghostty binary.
 - `packages.outline-manager` wraps the x86-64 AppImage with its desktop launcher and icon. The upstream stable URL is mutable; update the package version and fixed hash together.
 - `nixosModules.vpn` installs the custom Outline Manager package alongside sshuttle and enables nixpkgs Throne with TUN mode.
 

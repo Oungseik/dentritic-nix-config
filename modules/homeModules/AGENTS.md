@@ -8,11 +8,11 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 
 - Each top-level Nix file owns one named Home Manager feature.
 - `communication-module.nix` owns team and company communication clients.
-- `cli-utils-module.nix` owns CLI utilities and Atuin's command-recording filters.
+- `cli-utils-module.nix` owns shared CLI utilities and Atuin's command-recording filters.
 - `file-share-module.nix` provides rsync, lazyrsync, and the OpenSSH client for local and SSH transfers. The NixOS configuration owns the SSH service and firewall.
 - `git-module.nix` owns Git, GitHub CLI.
 - `neovim-module.nix` owns editor tools, sets `EDITOR=nvim`, and clones `https://github.com/oungseik/neovim-config` into `${xdg.configHome}/nvim` during activation only when the path is absent. The checkout stays writable and updates are manual; existing paths are never overwritten or pulled, and paths without Git metadata produce a warning. Initial cloning requires network access; failure stops activation.
-- `password-managers-module.nix` owns Proton Pass and the legacy `pass` CLI setup during migration, including the GPG agent's pinentry configuration and the Television `pass` channel that copies passwords and OTP codes to the clipboard.
+- `password-managers-module.nix` owns `pass`, GnuPG, and terminal pinentry for both home profiles. The GPG agent caches each key's passphrase for 30 minutes from unlock. On Linux the module also installs the `pass` extensions and supplies the Television channel for copying passwords and OTP codes.
 - `desktop-module.nix` owns user tools and services shared across compositors, including `ddcutil`, `wl-clipboard`, and the fallback GNOME Polkit agent; `noctalia-module.nix` disables that agent when Noctalia is composed.
 - `e-reader-module.nix` owns the document readers Evince and Zathura and installs the local ZedBrains Mono package for the girara UI font; Zathura carries the Kanagawa Lotus light palette inline (values from rebelot/kanagawa.nvim), rerenders pages as lotus paper with image hues kept, and renders UI text in the configured ZedBrains Mono size.
 - `shell-scripts-module.nix` owns generated launcher scripts, the QR Scan desktop entry, and the scripts' runtime dependencies.

@@ -4,13 +4,11 @@
       dust
       fd
       file
-      gnupg
       just
       jq
       lsof
       gnumake
       nix-prefetch-git
-      pinentry-curses
       sqlite
       unzip
       zip
