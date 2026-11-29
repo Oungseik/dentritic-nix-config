@@ -15,13 +15,29 @@
   };
 
   flake.nixosModules.suvannabhumi =
-    { config, lib, modulesPath, ... }:
     {
-      networking.hostName = "suvannabhumi";
-      # Declare the intended user's account here before installing; root SSH login is disabled.
-      # Set this to the NixOS release used for the first installation.
+      config,
+      pkgs,
+      lib,
+      modulesPath,
+      ...
+    }:
+    {
       system.stateVersion = "26.11";
-      # Open SSH on the new machine's trusted interface only after identifying it.
+      networking.hostName = "suvannabhumi";
+      networking.firewall.interfaces.wlp1s0.allowedTCPPorts = [ 22 ];
+
+      users.users.oung = {
+        isNormalUser = true;
+        description = "Oung Seik Nyan";
+        shell = pkgs.zsh;
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+          "docker"
+          "i2c"
+        ];
+      };
 
       # ---- BEGIN hardware-configuration.nix ----
       imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
