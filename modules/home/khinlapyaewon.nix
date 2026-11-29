@@ -15,7 +15,7 @@
     home = {
       username = "khinlapyaewon";
       homeDirectory = "/Users/khinlapyaewon";
-      stateVersion = "26.11";
+      stateVersion = "27.05";
     };
 
     home.packages = [ pkgs.neovim ];

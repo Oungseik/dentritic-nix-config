@@ -26,7 +26,7 @@
       ...
     }:
     {
-      system.stateVersion = "26.11";
+      system.stateVersion = "27.05";
       networking.hostName = "hongsawatoi";
       networking.firewall.interfaces.wlp1s0.allowedTCPPorts = [ 22 ];
 
