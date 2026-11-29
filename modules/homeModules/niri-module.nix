@@ -23,6 +23,7 @@
             };
             touchpad = {
               "natural-scroll" = { };
+              dwt = { };
               tap = { };
             };
           };
