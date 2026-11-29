@@ -13,13 +13,35 @@ capsule_group = []
 capsule_opacity = 0.79999998211860657
 capsule_padding = 10.0
 capsule_thickness = 0.69999998807907104
-end = ["privacy", "tray", "notifications", "network", "volume", "battery", "control-center", "session"]
+end = ["privacy", "tray", "notifications", "network", "group:g2", "control-center", "session"]
 font_family = "Roboto Condensed"
 font_weight = 400
 margin_ends = 12
-start = ["cpu", "ram", "temp", "taskbar", "media"]
+start = ["group:g1", "taskbar", "media"]
 thickness = 40
 widget_spacing = 4
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g1"
+members = ["cpu", "ram", "temp"]
+opacity = 0.79999995231628418
+padding = 10.0
+
+[[bar.default.capsule_group]]
+accordion = false
+accordion_direction = "end"
+border_width = 1.0
+enabled = true
+fill = "surface_container"
+id = "g2"
+members = ["battery", "volume", "brightness"]
+opacity = 0.79999995231628418
+padding = 10.0
 
 [battery]
 warning_threshold = 15
