@@ -90,6 +90,7 @@
           mgr.show_hidden = false;
         };
 
+        flavors.kanagawa = pkgs.yaziPlugins.kanagawa;
         theme.flavor.dark = "kanagawa";
         plugins = {
           inherit starship;

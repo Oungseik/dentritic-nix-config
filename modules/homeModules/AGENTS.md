@@ -8,8 +8,8 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 
 - Each top-level Nix file owns one named Home Manager feature.
 - `communication-module.nix` owns team and company communication clients.
-- `cli-utils-module.nix` owns shared CLI utilities and Atuin's command-recording filters.
-- `file-share-module.nix` provides rsync, lazyrsync, and the OpenSSH client for local and SSH transfers. The NixOS configuration owns the SSH service and firewall.
+- `cli-utils-module.nix` owns shared CLI utilities and Atuin's command-recording filters. It installs and selects the nixpkgs Kanagawa dark flavor for Yazi.
+- `file-share-module.nix` provides rsync, lazyrsync, and the OpenSSH client for local and SSH transfers. It installs SSHFS and the nixpkgs Yazi SSHFS plugin for the `oung` profile. Press `M` then `s` in Yazi to mount or unmount a remote directory. The NixOS configuration owns the SSH service and firewall.
 - `git-module.nix` owns Git, GitHub CLI.
 - `neovim-module.nix` owns editor tools, sets `EDITOR=nvim`, and clones `https://github.com/oungseik/neovim-config` into `${xdg.configHome}/nvim` during activation only when the path is absent. The checkout stays writable and updates are manual; existing paths are never overwritten or pulled, and paths without Git metadata produce a warning. Initial cloning requires network access; failure stops activation.
 - `password-managers-module.nix` owns `pass`, GnuPG, and terminal pinentry for both home profiles. The GPG agent caches each key's passphrase for 30 minutes from unlock. On Linux the module also installs the `pass` extensions and supplies the Television channel for copying passwords and OTP codes.
