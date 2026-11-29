@@ -73,7 +73,7 @@
         EDITOR = lib.mkDefault "nvim";
       };
 
-      home.stateVersion = "27.05";
+      home.stateVersion = "26.11";
       programs.kitty.enable = true;
       programs.home-manager.enable = true;
     };
