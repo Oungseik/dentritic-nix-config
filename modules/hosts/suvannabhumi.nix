@@ -25,7 +25,7 @@
     {
       system.stateVersion = "26.11";
       networking.hostName = "suvannabhumi";
-      networking.firewall.interfaces.wlp1s0.allowedTCPPorts = [ 22 ];
+      networking.firewall.interfaces.wlp194s0.allowedTCPPorts = [ 22 ];
 
       users.users.oung = {
         isNormalUser = true;
