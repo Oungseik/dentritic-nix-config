@@ -9,11 +9,10 @@ enable_sounds = false
 [bar.default]
 background_opacity = 0.19999999552965164
 capsule = true
-capsule_group = []
 capsule_opacity = 0.79999998211860657
 capsule_padding = 10.0
 capsule_thickness = 0.69999998807907104
-end = ["privacy", "tray", "notifications", "network", "group:g2", "control-center", "session"]
+end = ["privacy", "tray", "notifications", "network", "battery", "group:g2", "control-center", "session"]
 font_family = "Roboto Condensed"
 font_weight = 400
 margin_ends = 12
@@ -39,7 +38,7 @@ border_width = 1.0
 enabled = true
 fill = "surface_container"
 id = "g2"
-members = ["battery", "volume", "brightness"]
+members = ["volume", "brightness"]
 opacity = 0.79999995231628418
 padding = 10.0
 
@@ -236,4 +235,3 @@ show_workspace_label = false
 label_source = "name"
 max_label_chars = 2
 style = "minimal"
-
