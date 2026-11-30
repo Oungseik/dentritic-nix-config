@@ -25,7 +25,8 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - The `hongsawatoi` host enables SSH with password or key login for `oung`, denies root login, and exposes port 22 through the firewall only on its `wlp1s0` Wi-Fi interface. Keep optional tablet public keys in `~oung/.ssh/authorized_keys` outside the Nix store.
 - `hongsawatoi` selects Performance on AC and Power Saver on battery at startup and on `ADP1` charger events, using `power-profiles-daemon`.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
-- On `suvannabhumi`, the default boot entry uses the standard NixOS kernel. The `latest-kernel` specialisation selects `pkgs.linuxPackages_latest` from the same flake pin.
+- `suvannabhumi` uses `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs as its default kernel.
+- Waydroid is disabled on `suvannabhumi`.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - On `suvannabhumi`, check power status when `power-profiles-daemon` starts and on `AC` or `BAT0` udev events. Hold Performance while AC is online and the battery reports `Not charging` or `Full`. Release the hold when charging starts or AC disconnects so the user's selected profile resumes.
 - `nixosModules.networking` disables Wi-Fi power saving (`networkmanager.wifi.powersave = false`) so the `rtw89` adapter avoids the latency and jitter seen with the default setting.

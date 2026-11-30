@@ -8,7 +8,6 @@
       self.nixosModules.sddm
       self.nixosModules.niri
       self.nixosModules.gaming
-      self.nixosModules.waydroid
       self.nixosModules.networking
       self.nixosModules.vpn
     ];
@@ -67,7 +66,7 @@
         serviceConfig.ExecStart = "${pkgs.power-profiles-daemon}/bin/powerprofilesctl launch --profile performance --reason 'Plugged in' --appid plugged-in-performance ${pkgs.coreutils}/bin/sleep infinity";
       };
 
-      specialisation.latest-kernel.configuration.boot.kernelPackages = pkgs.linuxPackages_latest;
+      boot.kernelPackages = pkgs.linuxPackages_latest;
 
       users.users.oung = {
         isNormalUser = true;
