@@ -1,10 +1,9 @@
-{ ... }: {
+{ self, ... }: {
   flake.homeModules.neovim =
     { pkgs, lib, config, ... }:
     {
       home.packages = with pkgs; [
         neovim
-        neovide
         ripgrep
         tree-sitter
 
@@ -23,7 +22,7 @@
         yaml-language-server
 
         nerd-fonts.jetbrains-mono
-        nerd-fonts.zed-mono
+        self.packages.${pkgs.stdenv.hostPlatform.system}.zedbrains-mono
       ];
 
       home.activation.cloneNeovimConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -36,14 +35,32 @@
         fi
       '';
 
+      programs.neovide.enable = true;
       programs.neovide.settings = {
+        fork = false;
+        frame = "full";
+        idle = true;
+        maximized = false;
+        mouse-cursor-icon = "arrow";
+        no-multigrid = false;
+        srgb = false;
+        tabs = true;
         theme = "auto";
+        title-hidden = true;
+        vsync = true;
+        wsl = false;
+
         font = {
           normal = [
-            "ZedMono Nerd Font"
+            "ZedBrainsMono Nerd Font"
             "JetBrainsMono NF"
           ];
-          size = 13;
+          size = 14;
+        };
+
+        box-drawing = {
+          mode = "native";
+          sizes.default = [ 2 3 ];
         };
       };
 
