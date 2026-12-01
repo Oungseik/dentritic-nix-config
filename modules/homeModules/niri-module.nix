@@ -13,6 +13,14 @@
           "screenshot-path" = "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png";
           "prefer-no-csd" = { };
 
+          output = {
+            _args = [ "eDP-1" ];
+            position._props = {
+              x = 0;
+              y = 0;
+            };
+          };
+
           input = {
             keyboard = {
               xkb = {
