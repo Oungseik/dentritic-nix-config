@@ -5,6 +5,8 @@
     {
       time.timeZone = "Asia/Yangon";
 
+      nixpkgs.config.allowUnfree = true;
+
       nix = {
         gc = {
           automatic = true;
