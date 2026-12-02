@@ -56,6 +56,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - Stable application configuration remains declarative in its module; `hyprland-module.nix` uses Home Manager's classic Hyprlang output, not Lua.
 - Niri's `wayland.windowManager.niri.settings.binds` is the default source of truth for window, workspace, and monitor navigation; Hyprland mirrors supported semantic equivalents except for explicit Hyprland-specific bindings documented here.
 - Home Manager generates and build-validates Niri's `config.kdl`; do not also link or hand-maintain that path.
+- Niri focuses a window on hover only when doing so keeps the view stationary.
 - Niri anchors the laptop panel (`eDP-1`) at (0, 0) so the adapter (`DP-1`) and built-in HDMI port (`HDMI-A-1`) both extend the desktop to the right.
 - Niri screenshots save to `~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png`; keep this aligned with Noctalia's UI-managed output policy in `../../config/AGENTS.md`.
 - `shellScripts` supplies launcher dependencies through each `writeShellApplication`; do not add those dependencies to `desktop-module.nix` solely for a launcher.
