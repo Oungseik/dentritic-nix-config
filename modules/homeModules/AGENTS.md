@@ -10,6 +10,7 @@ Define reusable user-level applications, desktop behavior, themes, shells, and t
 - `communication-module.nix` owns team and company communication clients.
 - `cli-utils-module.nix` owns shared CLI utilities and Atuin's command-recording filters. It installs and selects the nixpkgs Kanagawa dark flavor for Yazi.
 - `file-share-module.nix` provides rsync, lazyrsync, and the OpenSSH client for local and SSH transfers. It installs SSHFS and the nixpkgs Yazi SSHFS plugin for the `oung` profile. Press `M` then `s` in Yazi to mount or unmount a remote directory. The NixOS configuration owns the SSH service and firewall.
+- Under the SSHFS plugin's `~/mnt` directory, Yazi identifies common image formats by filename extension and loads previews when highlighted.
 - `git-module.nix` owns Git, GitHub CLI.
 - `neovim-module.nix` owns editor tools, sets `EDITOR=nvim`, and clones `https://github.com/oungseik/neovim-config` into `${xdg.configHome}/nvim` during activation only when the path is absent. The checkout stays writable and updates are manual; existing paths are never overwritten or pulled, and paths without Git metadata produce a warning. Initial cloning requires network access; failure stops activation.
 - `neovim-module.nix` installs Neovide through `programs.neovide` and generates `~/.config/neovide/config.toml` with the bundled ZedBrains Mono font at 13 pt and JetBrains Mono as fallback.
