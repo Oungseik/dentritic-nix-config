@@ -38,6 +38,8 @@
         svelte-language-server
         vscode-langservers-extracted
         vscode-js-debug
+
+        stripe-cli
       ];
     };
 }
