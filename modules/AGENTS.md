@@ -27,6 +27,7 @@ Implement flake outputs as composable feature modules discovered recursively by 
 - `hongsawatoi` selects Performance on AC and Power Saver on battery at startup and on `ADP1` charger events, using `power-profiles-daemon`.
 - `hosts/suvannabhumi.nix` contains the machine's generated ext4 root, VFAT boot, and swap configuration, registers `oung`, and opens port 22 through the firewall only on its `wlp194s0` Wi-Fi interface. The name differs from `hongsawatoi` because the Wi-Fi card sits on PCI bus `c2`; verify with `ip -br link` on the target host before scoping interface rules.
 - `suvannabhumi` uses `pkgs.linuxPackages_latest` from the flake's pinned nixpkgs as its default kernel.
+- On `suvannabhumi`, use `sensors` from `lm_sensors` to read CPU, GPU, and fan sensors exposed by the kernel.
 - Waydroid is disabled on `suvannabhumi`.
 - On `suvannabhumi`, the UPower preset for `BAT0` starts charging below 75% and stops at 80%. Noctalia's charge-threshold switch enables the preset.
 - On `suvannabhumi`, check power status when `power-profiles-daemon` starts and on `AC` or `BAT0` udev events. Hold Performance while AC is online and the battery reports `Not charging` or `Full`. Release the hold when charging starts or AC disconnects so the user's selected profile resumes.

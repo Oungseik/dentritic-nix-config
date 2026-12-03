@@ -67,6 +67,7 @@
       };
 
       boot.kernelPackages = pkgs.linuxPackages_latest;
+      environment.systemPackages = [ pkgs.lm_sensors ];
 
       users.users.oung = {
         isNormalUser = true;
