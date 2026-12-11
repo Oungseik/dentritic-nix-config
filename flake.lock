@@ -90,6 +90,23 @@
         "type": "github"
       }
     },
+    "neovide-recipe": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796884085,
+        "narHash": "sha256-YCQVJ6ijkG4eVgSfEurd3L17OkvN3VUST2K7DufFhQc=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "5a1254ba547768316470671998e63878bf3daef1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "5a1254ba547768316470671998e63878bf3daef1",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1772773019,
@@ -143,6 +160,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "neovide-recipe": "neovide-recipe",
         "nixpkgs": "nixpkgs_2"
       }
     },

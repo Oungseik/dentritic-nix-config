@@ -7,19 +7,8 @@
       config.allowUnfree = true;
       overlays = [
         (_final: prev: {
-          # shortcut: pinned until nixpkgs has a working release, then remove this override
-          neovide = prev.neovide.overrideAttrs (
-            finalAttrs: _previousAttrs: {
-              version = "0.17.3";
-              src = prev.fetchFromGitHub {
-                owner = "neovide";
-                repo = "neovide";
-                tag = finalAttrs.version;
-                hash = "sha256-F2Z3NsbEaDyfIH27XsI62AgYKsySJUgcx4wtSP0RCKw=";
-              };
-              cargoHash = "sha256-AplCrgM4iVZr/7rsy425weroxywgptl5nIFr6zS39vk=";
-            }
-          );
+          # Drop the backport once shared nixpkgs carries Neovide 0.17.7.
+          neovide = prev.callPackage "${inputs.neovide-recipe}/pkgs/by-name/ne/neovide/package.nix" { };
         })
       ];
     };
